@@ -1,0 +1,106 @@
+/* 솔리테어 — 짙은 청록 펠트, 상아색 카드, 와인빛 뒷면, 금색 장식 */
+
+:root {
+  /* 펠트 */
+  --felt-1:      #17716A;
+  --felt-2:      #0D4F4B;
+  --felt-3:      #06302E;
+  --felt-ink:    #F4ECDA;
+  --felt-mute:   #B7CFC6;
+  --felt-line:   #8FB8AC;
+  --felt-shade:  #021A19;
+  --felt-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.6 1.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
+  --felt-weave: repeating-linear-gradient(45deg, color-mix(in srgb, var(--felt-ink) 3%, transparent) 0 1px, transparent 1px 4px);
+
+  /* 화면 판(메인·결과) */
+  --paper:       #F6F0E2;
+  --paper-warm:  #FBF7EE;
+  --paper-dark:  #E9DFC9;
+  --hairline:    #D6C9AC;
+
+  --ink:         #1F1C17;
+  --ink-soft:    #4A4337;
+  --ink-mute:    #6B6252;
+
+  --accent:      #D7A647;
+  --accent-ink:  #1F1C17;
+  --wine:        #7C2233;
+  --wine-ink:    #FBF2E6;
+  --good:        #1F7A4D;
+  --danger:      #B3261E;
+  --coin:        #E3A92F;
+  --label-bg:    #1F1C17;
+  --label-ink:   #FFFFFF;
+  --shadow:      #000000;
+
+  /* 카드 */
+  --card-face:   #FFFDF7;
+  --card-edge:   #CDBF9F;
+  --suit-s:      #1A1A22;
+  --suit-h:      #C21F33;
+  --suit-d:      #C21F33;
+  --suit-c:      #1A1A22;
+  --suit4-d:     #1A5FC0;
+  --suit4-c:     #1C7A3E;
+  --court-gold:  #C99A3C;
+  --court-tint:  #F7EEDB;
+  --back-1:      #7C2233;
+  --back-2:      #5A1222;
+  --back-line:   #E2BC6E;
+  --back-edge:   #FFFDF7;
+  --hint:        #FFD55E;
+  --slot-line:   color-mix(in srgb, var(--felt-ink) 34%, transparent);
+  --slot-fill:   color-mix(in srgb, var(--felt-shade) 22%, transparent);
+
+  --font-display: "IBM Plex Sans KR", "Pretendard", sans-serif;
+  --font-body:    "IBM Plex Sans KR", "Pretendard", sans-serif;
+  --font-num:     "IBM Plex Sans KR", "Pretendard", sans-serif;
+  --font-card:    "IBM Plex Sans KR", "Pretendard", "Helvetica Neue", Arial, sans-serif;
+  --font-court:   Georgia, "Times New Roman", serif;
+
+  /* 게임 허브 목록(hub.js) — 이 게임 색을 가리키는 --hub-* 변수, 새 색은 두지 않는다 */
+  --hub-backdrop:    color-mix(in srgb, var(--felt-shade) 60%, transparent);
+  --hub-surface:     var(--paper-warm);
+  --hub-surface-alt: var(--paper);
+  --hub-text:        var(--ink);
+  --hub-text-mute:   var(--ink-mute);
+  --hub-line:        var(--hairline);
+  --hub-accent:      var(--wine);
+  --hub-accent-text: var(--wine-ink);
+  --hub-button-bg:   var(--paper);
+  --hub-button-text: var(--ink);
+  --hub-radius:      12px;
+  --hub-font:        var(--font-body);
+}
+
+:root[data-four] {
+  --suit-d: var(--suit4-d);
+  --suit-c: var(--suit4-c);
+}
+
+.felt {
+  background-color: var(--felt-2);
+  background-image:
+    radial-gradient(ellipse 120% 90% at 50% 38%, transparent 45%, color-mix(in srgb, var(--felt-shade) 55%, transparent) 100%),
+    var(--felt-grain),
+    var(--felt-weave),
+    radial-gradient(ellipse 110% 85% at 50% 35%, var(--felt-1) 0%, var(--felt-2) 62%, var(--felt-3) 100%);
+  background-attachment: fixed;
+}
+
+@keyframes sol-fly-x { to { transform: translateX(var(--dx)); } }
+@keyframes sol-fly-y {
+  0% { transform: translateY(0) rotate(0deg); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  30% { transform: translateY(var(--up)) rotate(calc(var(--rot) * .3)); animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  100% { transform: translateY(var(--down)) rotate(var(--rot)); }
+}
+@keyframes sol-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+@keyframes sol-glow {
+  0%, 100% { box-shadow: 0 0 0 2px var(--hint), 0 0 14px 3px color-mix(in srgb, var(--hint) 70%, transparent); }
+  50% { box-shadow: 0 0 0 3px var(--hint), 0 0 22px 6px color-mix(in srgb, var(--hint) 90%, transparent); }
+}
+@keyframes sol-spin { to { transform: rotate(360deg); } }

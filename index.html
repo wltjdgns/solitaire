@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>솔리테어 - 광고 없는 클론다이크 카드 게임</title>
+    <meta name="description" content="광고 없이 즐기는 클론다이크 솔리테어. 모든 판은 이길 수 있는지 확인한 뒤 나눕니다. 1장 넘기기와 3장 넘기기, 무제한 되돌리기, 자동 완성.">
+    <link rel="canonical" href="https://jikeho.com/solitaire/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://jikeho.com/solitaire/">
+    <meta property="og:title" content="솔리테어 - 광고 없는 클론다이크 카드 게임">
+    <meta property="og:description" content="이길 수 있는 판만 나누는 광고 없는 솔리테어.">
+    <meta name="theme-color" content="#0D4F4B">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="tokens.css?v=1">
+    <style>
+        html, body, #root { margin: 0; height: 100%; height: 100dvh; }
+        body { background: var(--felt-2); }
+    </style>
+</head>
+<body>
+    <div style="display:none;">
+        <h1>솔리테어 - 광고 없는 무료 클론다이크 카드 게임</h1>
+        <p>광고 없이 즐기는 클론다이크 솔리테어입니다. 모든 판은 풀이기로 이길 수 있는지 확인한 뒤 나눕니다.</p>
+        <h2>하는 법</h2>
+        <ul>
+            <li><strong>쌓기:</strong> 일곱 줄의 카드를 빨강과 검정이 번갈아 가며 한 단계씩 낮게 쌓습니다. 빈 줄에는 K만 놓을 수 있습니다.</li>
+            <li><strong>모으기:</strong> 네 무늬를 A부터 K까지 위쪽 칸에 모으면 이깁니다.</li>
+            <li><strong>덱:</strong> 1장 넘기기와 3장 넘기기 가운데 고르고, 덱은 몇 번이든 다시 넘길 수 있습니다.</li>
+            <li><strong>편의:</strong> 카드를 누르면 갈 수 있는 곳으로 바로 가고, 끌어서 놓을 수도 있습니다. 되돌리기는 무료이고 횟수 제한이 없습니다. 모든 카드가 드러나면 자동 완성.</li>
+            <li><strong>코인:</strong> 이기면 코인을 받고, 힌트와 막힌 판 풀기에 쓸 수 있습니다.</li>
+            <li><strong>광고 없음:</strong> 광고도, 랭킹도, 결제도 없습니다.</li>
+        </ul>
+    </div>
+    <div id="root"></div>
+    <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+    <script src="core/klondike.js?v=1"></script>
+    <script src="core/klondike-solver.js?v=1"></script>
+    <script src="core/progress.js?v=1"></script>
+    <script src="core/coin-rules.js?v=3"></script>
+    <script src="firebase.js?v=1"></script>
+    <script src="coins.js?v=1"></script>
+    <script src="hub.js?v=2"></script>
+    <script src="progress-store.js?v=1"></script>
+    <script type="text/babel" src="components/card.jsx?v=1"></script>
+    <script type="text/babel" src="components/table.jsx?v=1"></script>
+    <script type="text/babel" src="components/screens-main.jsx?v=1"></script>
+    <script type="text/babel" src="components/screens-game.jsx?v=1"></script>
+    <script type="text/babel" src="components/screens-result.jsx?v=1"></script>
+    <script type="text/babel" src="app.jsx?v=1"></script>
+</body>
+</html>
