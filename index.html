@@ -15,7 +15,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="tokens.css?v=1">
+    <script>(function(){var t="dark";try{t=localStorage.getItem("theme")||"dark";}catch(e){}document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");})();</script>
+    <script>(function(){var m=document.querySelector('meta[name="theme-color"]');function f(){m.setAttribute("content",document.documentElement.getAttribute("data-theme")==="light"?"#A8CDBF":"#0D4F4B");}f();window.addEventListener("jikeho-theme",f);})();</script>
+    <link rel="stylesheet" href="tokens.css?v=2">
     <style>
         html, body, #root { margin: 0; height: 100%; height: 100dvh; }
         body { background: var(--felt-2); }
@@ -48,7 +50,7 @@
     <script src="core/coin-rules.js?v=6"></script>
     <script src="firebase.js?v=1"></script>
     <script src="coins.js?v=1"></script>
-    <script src="hub.js?v=7" data-default-y="0.8"></script>
+    <script src="hub.js?v=8" data-default-y="0.8"></script>
     <script src="progress-store.js?v=1"></script>
     <script type="text/babel" src="components/card.jsx?v=1"></script>
     <script type="text/babel" src="components/table.jsx?v=1"></script>

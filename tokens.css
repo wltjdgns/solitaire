@@ -1,4 +1,4 @@
-/* 솔리테어 — 짙은 청록 펠트, 상아색 카드, 와인빛 뒷면, 금색 장식 */
+/* 솔리테어 — 짙은 청록 펠트, 상아색 카드, 와인빛 뒷면, 금색 장식 (기본 = 다크, 아래 라이트 덮어쓰기) */
 
 :root {
   /* 펠트 */
@@ -71,6 +71,23 @@
   --hub-button-text: var(--ink);
   --hub-radius:      12px;
   --hub-font:        var(--font-body);
+}
+
+/* 라이트 — 낮의 연한 세이지 펠트, 카드·화면 판은 그대로, 글자·장식은 짙게 */
+[data-theme="light"] {
+  --felt-1:      #CBE3D9;
+  --felt-2:      #A8CDBF;
+  --felt-3:      #88B6A5;
+  --felt-ink:    #0F2C29;
+  --felt-mute:   #24443E;
+  --felt-line:   #40695F;
+  --felt-shade:  #5F9284;
+
+  --accent:      #82520E;
+  --accent-ink:  #FFF8EA;
+  --shadow:      #10302B;
+  --hint:        #8A3305;
+  --slot-line:   color-mix(in srgb, var(--felt-ink) 55%, transparent);
 }
 
 :root[data-four] {
