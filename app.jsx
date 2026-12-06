@@ -40,6 +40,7 @@ function App() {
   }, [settings]);
 
   const playing = screen === 'game';
+  React.useEffect(() => { GameHub.setPlaying(playing); }, [playing]);
   React.useEffect(() => {
     if (!playing) return;
     const confirmLeave = e => { e.preventDefault(); e.returnValue = ''; };

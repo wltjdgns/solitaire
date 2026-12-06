@@ -127,7 +127,6 @@ function MS_NicknameSetup({ user, onNickname, onLogout }) {
       {error && <p style={{ ...MS_note, color: 'var(--hint)' }}>{error}</p>}
       <PrimaryButton onClick={submit} disabled={busy}>{busy ? '확인 중' : '저장'}</PrimaryButton>
       <PrimaryButton variant="ghost" onClick={onLogout}>로그아웃</PrimaryButton>
-      <PrimaryButton variant="ghost" onClick={() => GameHub.open()}>다른 게임</PrimaryButton>
     </ScreenPage>
   );
 }
@@ -241,7 +240,6 @@ function MainScreen({ user, offline = false, store, settings, saved, onSettings,
       ) : (
         <PrimaryButton onClick={startNew} disabled={store.loading}>시작하기</PrimaryButton>
       )}
-      <PrimaryButton variant="secondary" onClick={() => GameHub.open()}>다른 게임</PrimaryButton>
 
       <div style={{ ...MS_card, padding: '4px 12px' }}>
         <MS_Toggle label="네 가지 색 무늬" on={settings.four} onChange={v => onSettings({ ...settings, four: v })} />
