@@ -92,7 +92,7 @@ function MS_Title() {
         ))}
       </div>
       <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 34, fontWeight: 700, letterSpacing: '-0.01em', color: 'var(--felt-ink)', margin: 0, textShadow: '0 2px 10px color-mix(in srgb, var(--shadow) 40%, transparent)' }}>솔리테어</h1>
-      <p style={{ ...MS_note, margin: 0 }}>광고 없이 한 판</p>
+      <p style={{ ...MS_note, margin: 0 }}>중간 광고 없이 한 판</p>
     </div>
   );
 }
@@ -275,6 +275,7 @@ function MainScreen({ user, offline = false, store, settings, saved, onSettings,
         )}
         {(!store.persistent || !Coins.persistent()) && !store.loading && !store.loadFailed && <p data-note="login" style={MS_note}>로그인하면 기록과 코인이 저장됩니다</p>}
       </div>
+      <AdSlot place="main" style={{ marginTop: 8 }} />
     </ScreenPage>
   );
 }
