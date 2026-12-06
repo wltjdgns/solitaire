@@ -47,7 +47,7 @@ function ResultScreen({ result, store, offline = false, onNext, onReplay, onMain
       <StoreNotes store={store} offline={offline} />
       <PrimaryButton onClick={onNext} disabled={store.loading}>다음 판</PrimaryButton>
       <PrimaryButton variant="secondary" onClick={onReplay}>같은 판 다시 하기</PrimaryButton>
-      <PrimaryButton variant="ghost" onClick={onMain}>메인으로</PrimaryButton>
+      <PrimaryButton variant="ghost" onClick={onMain}>처음으로</PrimaryButton>
       <AdSlot place="result" style={{ marginTop: 8 }} />
     </ScreenPage>
   );

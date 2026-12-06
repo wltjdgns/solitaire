@@ -92,7 +92,7 @@ function MS_Title() {
         ))}
       </div>
       <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 34, fontWeight: 700, letterSpacing: '-0.01em', color: 'var(--felt-ink)', margin: 0, textShadow: '0 2px 10px color-mix(in srgb, var(--shadow) 40%, transparent)' }}>솔리테어</h1>
-      <p style={{ ...MS_note, margin: 0 }}>중간 광고 없이 한 판</p>
+      <p style={{ ...MS_note, margin: 0 }}>어느 판이든 끝까지 풀려요</p>
     </div>
   );
 }
@@ -189,12 +189,21 @@ function MS_Toggle({ label, on, onChange }) {
   );
 }
 
-const MS_HOWTO = [
-  '일곱 줄의 카드를 빨강과 검정이 번갈아 가며 한 단계씩 낮게 쌓습니다. 빈 줄에는 K만 놓을 수 있습니다.',
-  '네 무늬를 A부터 K까지 위쪽 칸에 모으면 이깁니다. 덱을 누르면 카드를 넘깁니다.',
-  '카드를 누르면 갈 수 있는 곳으로 바로 가고, 끌어서 원하는 곳에 놓을 수도 있습니다. 되돌리기는 무료이고 횟수 제한이 없습니다.',
-  '모든 판은 이길 수 있는 판인지 확인한 뒤 나눕니다.',
-];
+// two overlapping tableau cards: a red 7 on a black 8
+function MS_HowTo() {
+  return (
+    <div data-howto style={{ ...MS_card, padding: '10px 14px', display: 'flex', alignItems: 'center', gap: 14 }}>
+      <div aria-hidden="true" style={{ position: 'relative', width: 50, height: 96, flexShrink: 0 }}>
+        {[7, 19].map((c, i) => (
+          <div key={c} style={{ position: 'absolute', left: 0, top: i * 26, width: 50, height: 70, borderRadius: 4, overflow: 'hidden', boxShadow: '0 2px 6px color-mix(in srgb, var(--shadow) 30%, transparent)' }}><CardFace c={c} /></div>
+        ))}
+      </div>
+      <p style={{ margin: 0, fontSize: 14, lineHeight: 1.5, color: 'var(--ink-soft)', wordBreak: 'keep-all' }}>
+        빨강과 검정을 번갈아 한 단계씩 낮게 쌓아요. 네 무늬를 A부터 K까지 모으면 이겨요.
+      </p>
+    </div>
+  );
+}
 
 function MainScreen({ user, offline = false, store, settings, saved, onSettings, onStart, onResume, onLogin, onLogout, onGuest, onNickname }) {
   const [askName, setAskName] = React.useState(false);
@@ -245,9 +254,7 @@ function MainScreen({ user, offline = false, store, settings, saved, onSettings,
         <MS_Toggle label="네 가지 색 무늬" on={settings.four} onChange={v => onSettings({ ...settings, four: v })} />
       </div>
 
-      <ol data-howto style={{ ...MS_card, margin: 0, padding: '12px 16px 12px 34px', display: 'flex', flexDirection: 'column', gap: 6, fontSize: 14, lineHeight: 1.5, color: 'var(--ink-soft)' }}>
-        {MS_HOWTO.map(t => <li key={t}>{t}</li>)}
-      </ol>
+      <MS_HowTo />
 
       <div style={{ marginTop: 4, display: 'flex', flexDirection: 'column', gap: 12 }}>
         {user ? (
